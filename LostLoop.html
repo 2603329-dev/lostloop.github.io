@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LostLoop</title>
+<style>
+:root{--navy:#0f2a43;--teal:#14b8a6;--bg:#f4fafa;--card:#fff;--text:#1e293b;--muted:#64748b}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:24px;padding:14px 5%;background:var(--navy);color:#fff}
+.logo{font-size:1.4rem;font-weight:700}.logo span{color:var(--teal)}
+#links{display:flex;gap:22px;margin-left:auto}
+#links a{opacity:.8}#links a:hover,#links a.active{opacity:1;color:var(--teal)}
+#menu{display:none;background:none;border:0;color:#fff;font-size:1.5rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;padding:11px 22px;border-radius:30px;font-weight:600;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(.92)}
+.btn.ghost{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:60px 5%;background:var(--navy);color:#fff}
+.hero h1{font-size:2.8rem;line-height:1.15;margin-bottom:16px;color:#fff}
+.hero p{margin-bottom:24px;opacity:.85}
+.hero img{width:100%;max-height:420px;object-fit:cover;border-radius:20px;background:#1d4766}
+.sec{padding:60px 5%}.sec.alt{background:#e6f5f3}.narrow{max-width:820px;margin:auto}
+h1,h2{color:var(--navy);margin-bottom:12px}
+.lead{color:var(--muted);margin-bottom:28px}
+.head{display:flex;justify-content:space-between;align-items:center}.head a{color:var(--teal);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 4px 18px rgba(15,42,67,.08)}
+.steps b{color:var(--teal);font-size:1.8rem}
+.item{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(15,42,67,.08)}
+.item .ph{height:110px;display:grid;place-items:center;font-size:2.4rem;background:#d9efec}
+.item .b{padding:14px}.item small{display:block;color:var(--muted)}
+.tag{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;color:#fff;background:var(--teal)}
+.tag.lost{background:#e2574c}
+form{display:grid;gap:14px;margin:20px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+input,select,textarea{padding:11px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal)}
+.ok{color:#0f766e;font-weight:600}
+.note{margin-top:20px;border-left:5px solid var(--teal)}
+.search{display:flex;gap:12px;flex-wrap:wrap}.search input{flex:1;min-width:160px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.chips button{border:1px solid var(--teal);background:#fff;color:var(--navy);padding:7px 16px;border-radius:20px;cursor:pointer}
+.chips button.on{background:var(--teal);color:#fff}
+footer{background:var(--navy);color:#cbd5e1;padding:40px 5% 20px;display:flex;gap:60px;flex-wrap:wrap}
+footer h4,footer h5{color:#fff;margin-bottom:6px}
+.copy{width:100%;border-top:1px solid #1f4263;padding-top:14px;font-size:.85rem}
+@media(max-width:760px){
+  .hero,.row{grid-template-columns:1fr}.hero h1{font-size:2.1rem}
+  #menu{display:block;margin-left:auto}
+  #links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--navy);padding:16px 5%}
+  #links.open{display:flex}.nav>.btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#home">Lost<span>Loop</span></a>
+  <button id="menu" aria-label="Menu">☰</button>
+  <nav id="links">
+    <a href="#home">Home</a>
+    <a href="#report-lost">Report Lost</a>
+    <a href="#report-found">Report Found</a>
+    <a href="#browse">Browse Items</a>
+    <a href="#about">About Us</a>
+  </nav>
+  <a class="btn" href="#report-lost">Report Item</a>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div class="page" id="home">
+    <section class="hero">
+      <div>
+        <h1>Lost Something? Find Your Way Back.</h1>
+        <p>Connect with your campus community. Report lost items, search for what you need, and help reunite belongings with their rightful owners.</p>
+        <a class="btn" href="#report-lost">Report Lost</a>
+        <a class="btn ghost" href="#report-found">Report Found</a>
+      </div>
+      <img src="https://static.wixstatic.com/media/63e2ef_d388747cab8142a9a4c24bc6f446074b~mv2.webp" alt="Student using a campus lost and found station">
+    </section>
+    <section class="sec">
+      <h2>Our Mission</h2>
+      <p class="lead">LostLoop exists to make campus life a little easier. We bring students together in one organized space to report lost belongings, share found items and reconnect things with their rightful owners — one returned item at a time.</p>
+    </section>
+    <section class="sec alt">
+      <div class="head"><h2>Recently Found</h2><a href="#browse">View All →</a></div>
+      <div class="grid" id="recent"></div>
+    </section>
+    <section class="sec">
+      <h2>How LostLoop Works</h2>
+      <p class="lead">Three simple steps to reconnect belongings with their owners across campus.</p>
+      <div class="steps">
+        <div class="card"><b>01</b><h3>Report It</h3><p>Submit a quick report with item details, location, date and a photo.</p></div>
+        <div class="card"><b>02</b><h3>Browse Listings</h3><p>Search and filter recent listings to spot your missing belongings.</p></div>
+        <div class="card"><b>03</b><h3>Reconnect</h3><p>Get in touch, confirm ownership and return the item to its owner.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REPORT LOST -->
+  <div class="page" id="report-lost" hidden>
+    <section class="sec narrow">
+      <h1>Let's Help You Find It.</h1>
+      <p class="lead">Fill out the form below to report your missing item.</p>
+      <div id="form-lost"></div>
+      <div class="card note"><h3>Next Steps</h3><p>When you lose something on campus, the first step is to report it through LostLoop so your item is visible to the entire university community.</p></div>
+    </section>
+  </div>
+
+  <!-- REPORT FOUND -->
+  <div class="page" id="report-found" hidden>
+    <section class="sec narrow">
+      <h1>You Found It. Let's Reunite It.</h1>
+      <p class="lead">Thank you for looking out for your community. Share a few details about the item and where you found it.</p>
+      <div id="form-found"></div>
+      <div class="card note"><h3>Drop-off Information</h3><p>If you cannot reach the owner directly, bring the item to the LostLoop Hub in the main library lobby. Our team will verify the details and contact the owner by email or phone.</p></div>
+    </section>
+  </div>
+
+  <!-- BROWSE -->
+  <div class="page" id="browse" hidden>
+    <section class="sec">
+      <h1>Browse Items</h1>
+      <p class="lead">Search our campus database by item name, location, or date.</p>
+      <div class="card search">
+        <input id="q" placeholder="Search item or location">
+        <input type="date" id="d">
+        <button class="btn" id="go">Search Items</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="items"></div>
+      <p id="none" hidden>No items match your search.</p>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page" id="about" hidden>
+    <section class="sec narrow">
+      <h1>More Than Lost Items. A Connected Community.</h1>
+      <p class="lead">LostLoop is dedicated to building a more connected university community. By providing a reliable platform for reporting lost and found items, we foster a culture of responsibility and care across campus.</p>
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="card"><b>01</b><h3>Report your item</h3><p>Tell us what you lost or found, where, and when.</p></div>
+        <div class="card"><b>02</b><h3>We match it</h3><p>If someone finds your item, they can report it back instantly.</p></div>
+        <div class="card"><b>03</b><h3>Reunite in seconds</h3><p>Connect with the other person and get your belongings back.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div><h4>LostLoop</h4><p>Connecting students across campus to reconnect lost belongings with their rightful owners.</p></div>
+  <div><h5>Contact Us</h5><p>hello@lostloop.edu<br>+1 (555) 012-3456<br>University of Campus Life</p></div>
+  <p class="copy">© 2026 LostLoop. All rights reserved.</p>
+</footer>
+
+<script>
+// ---------- data ----------
+const SEED=[
+{t:"found",n:"Prescription glasses in black case",l:"Science Hall, Lecture Theatre 3",d:"2026-12-10",c:"Other",e:"👓"},
+{t:"found",n:"Silver car keys with red lanyard",l:"Main Parking Lot B",d:"2026-12-09",c:"Keys",e:"🔑"},
+{t:"found",n:"Student ID card",l:"Campus Cafeteria",d:"2026-12-08",c:"IDs & Cards",e:"🪪"},
+{t:"lost",n:"Black Backpack",l:"Library, 2nd floor",d:"2026-12-07",c:"Bags & Books",e:"🎒"},
+{t:"found",n:"Silver Laptop",l:"North Lawn",d:"2026-12-06",c:"Electronics",e:"💻"},
+{t:"lost",n:"Navy Water Bottle",l:"Lecture Hall B",d:"2026-12-05",c:"Other",e:"🧴"},
+{t:"found",n:"Earbuds Case",l:"Campus Cafe",d:"2026-12-04",c:"Electronics",e:"🎧"},
+{t:"lost",n:"Chemistry Textbook",l:"Science Courtyard",d:"2026-12-03",c:"Bags & Books",e:"📘"}];
+const EMO={"Electronics":"💻","IDs & Cards":"🪪","Clothing":"🧥","Bags & Books":"🎒","Keys":"🔑","Other":"📦"};
+const load=()=>{try{return JSON.parse(localStorage.getItem("ll")||"[]")}catch(e){return[]}};
+const all=()=>[...load(),...SEED];
+const card=i=>`<div class="item"><div class="ph">${i.e}</div><div class="b"><span class="tag ${i.t}">${i.t.toUpperCase()}</span><h4>${i.n}</h4><small>${i.l}</small><small>${i.d}</small></div></div>`;
+
+// ---------- page switching ----------
+function show(){
+  let id=location.hash.slice(1)||"home";
+  if(!document.getElementById(id)?.classList.contains("page")) id="home";
+  document.querySelectorAll(".page").forEach(p=>p.hidden=p.id!==id);
+  document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));
+  document.getElementById("links").classList.remove("open");
+  scrollTo(0,0);
+}
+addEventListener("hashchange",show);
+document.getElementById("menu").onclick=()=>document.getElementById("links").classList.toggle("open");
+
+// ---------- report forms ----------
+function formHTML(kind){
+  const lost=kind==="lost";
+  const opts=Object.keys(EMO).map(c=>`<option>${c}</option>`).join("");
+  return `<form class="card" data-kind="${kind}">
+  <div class="row"><label>First Name*<input name="first" required></label><label>Last Name*<input name="last" required></label></div>
+  <div class="row"><label>Email Address*<input type="email" name="email" required></label><label>Phone Number<input name="phone"></label></div>
+  <div class="row"><label>Item Name*<input name="item" required></label><label>Category*<select name="category" required>${opts}</select></label></div>
+  <div class="row"><label>${lost?"Last Seen Location*":"Campus Location*"}<input name="location" required></label><label>${lost?"Date Lost*":"Date Found*"}<input type="date" name="date" required></label></div>
+  <label>Description${lost?"":"*"}<textarea name="desc" rows="4" ${lost?"":"required"}></textarea></label>
+  <button class="btn" type="submit">${lost?"Submit Report":"Submit Found Item"}</button>
+  <p class="ok" hidden>✔ Thank you! Your report was saved.</p></form>`;
+}
+document.getElementById("form-lost").innerHTML=formHTML("lost");
+document.getElementById("form-found").innerHTML=formHTML("found");
+document.querySelectorAll("form[data-kind]").forEach(f=>f.onsubmit=e=>{
+  e.preventDefault();
+  const v=Object.fromEntries(new FormData(f));
+  const a=load();
+  a.unshift({t:f.dataset.kind,n:v.item,l:v.location,d:v.date,c:v.category,e:EMO[v.category]||"📦"});
+  try{localStorage.setItem("ll",JSON.stringify(a))}catch(x){}
+  f.reset();
+  f.querySelector(".ok").hidden=false;
+  refresh();
+});
+
+// ---------- home list + browse filters ----------
+let filter="All";
+const chips=["All","Lost","Found","Electronics","IDs & Cards","Bags & Books","Keys"];
+const q=document.getElementById("q"),d=document.getElementById("d"),ch=document.getElementById("chips");
+function refresh(){
+  document.getElementById("recent").innerHTML=all().filter(i=>i.t==="found").slice(0,6).map(card).join("");
+  const s=q.value.toLowerCase();
+  const list=all().filter(i=>(filter==="All"||i.t===filter.toLowerCase()||i.c===filter)
+    &&(!s||(i.n+i.l).toLowerCase().includes(s))&&(!d.value||i.d>=d.value));
+  document.getElementById("items").innerHTML=list.map(card).join("");
+  document.getElementById("none").hidden=list.length>0;
+  ch.innerHTML=chips.map(c=>`<button class="${c===filter?"on":""}">${c}</button>`).join("");
+  ch.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.textContent;refresh()});
+}
+document.getElementById("go").onclick=refresh;
+q.oninput=refresh;
+
+refresh();
+show();
+</script>
+</body>
+</html>
